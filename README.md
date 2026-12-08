@@ -5,7 +5,9 @@
 
 # Files
 Challange.m: the full script. Reads train.csv and test.csv to generate submission.csv. Place all three files in the same directory to run the script.
+
 submission.csv: columns customer_id, p_i, L_i, n_i.
+
 figure_p_distribution.png: Probability distribution of customers prediction of default who were offered a loan in comparison to those that weren’t.
 
 # Preprocessing
