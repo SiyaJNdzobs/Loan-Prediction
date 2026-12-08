@@ -1,0 +1,13 @@
+Tools and resources used
+
+Claude
+MATLAB Onramp and Machine Learning Onramp quick reference sheets were helpful to review MATLAB functions and syntax.
+
+How I used AI
+
+ I largely used AI when I was unable to come up with ideas or how to better implement them in MATLAB. For these situations I used Claude to explain how to do certain things. I would then use that logic in my script
+
+Data exploration: I learned about groupsummary and categorical to find and compare default rates across various customer groups.
+Logistic regression : Claude explained to me the use of cvpartition to break up the data and fitglm to train the model, as well as the mechanism of logistic regression.
+Model evaluation : AUC, ROC curves and perfcurve functions were something I didn’t know much about, and just needed a deatiled explaination.
+
