@@ -7,7 +7,7 @@
 |---|---|
 | **ChatGPT (OpenAI)** & **Claude (Anthropic)** | Breaking down the challenge brief, planning the modelling workflow, explaining MATLAB functions (`readtable`, `groupsummary`, `cvpartition`, `fitglm`, `perfcurve`) and logistic calibration, and reviewing documentation clarity. |
 | **MATLAB Copilot** | Inline MATLAB Online syntax suggestions, plotting assistance, and debugging runtime or solver warnings. |
-| **Gemini / Antigravity (Google)** | Final pre-submission audit against the challenge brief and project report, adding self-explanatory documentation comments and portable data-path handling to `Challenge.m`, generating the submission summary figure, aligning the 1-page `README.md`, and building the interactive loan portfolio dashboard. |
+| **Gemini / Antigravity (Google)** | Final pre-submission audit against the challenge brief and project report, adding self-explanatory documentation comments and portable data-path handling to `Challenge.m`, generating the submission summary figure, aligning the 1-page `README.md`, and building the interactive Streamlit portfolio & qualification app. |
 
 ## 2. Academic & Independent Learning Resources
 

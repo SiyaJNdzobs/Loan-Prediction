@@ -1,6 +1,6 @@
 # DIRISA MATLAB Challenge 2026 — Loan Default Prediction & Lending Optimization
 
-**Short-term telco credit scoring and R1,000,000 portfolio profit maximization in MATLAB**, with an interactive client & portfolio dashboard (`dashboard/index.html`).
+**Short-term telco credit scoring and R1,000,000 portfolio profit maximization in MATLAB**, paired with an interactive Streamlit portfolio & client qualification app: [![Deploy / Launch on Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=SiyaJNdzobs/Loan-Prediction&branch=main&mainModule=streamlit_app.py) (`streamlit run streamlit_app.py` locally).
 
 ### Team OptiMinds (Sol Plaatje University)
 
@@ -27,8 +27,6 @@
 
 ## 3. Decision Rules & Portfolio Results
 - **Eligibility & Profit:** Set `L_max = min(2 * monthly_arpu, R10,000)` and evaluated expected profit `L*(0.20 - 0.05)*(n/12) - p_i*L*(1 - 0.30) - R30` for `n in {6, 12}` months (selecting the higher-profit term and excluding offers with `profit <= 0` or `L_max < R100`).
-- **Budget Allocation:** Ranked `1,136` profitable offers (`R1,413,202` requested) by `expected_profit / L_i` descending and funded greedily within the **R1,000,000** pool -> **763 funded loans**, **R999,886 disbursed** (`R114` unallocated), **R67,813 model-expected profit** (validated against all submission constraints).
+- **Budget Allocation:** Ranked `1,136` profitable offers (`R1,413,202` requested) by `expected_profit / L_i` descending and funded greedily within the **R1,000,000** pool -> **763 funded loans**, **R999,886 disbursed** (`R114` unallocated), **R67,813 expected profit** (validated against all submission constraints).
 
----
-
-**Files:** `Challenge.m` (self-documented MATLAB script) · `submission.csv` · `submission_summary.svg` · `AI_usage_statement.md` · `dashboard/index.html` (interactive R1M portfolio & client qualification dashboard; run `python -m http.server` or open locally).
+**Files:** `Challenge.m` · `submission.csv` · `submission_summary.svg` · `AI_usage_statement.md` · `streamlit_app.py` · `requirements.txt`
