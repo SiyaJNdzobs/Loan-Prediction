@@ -1,56 +1,29 @@
 # AI Usage and Learning Resources Statement
-**DIRISA MATLAB Challenge 2026**  
-**Team OptiMinds | Sol Plaatje University**
+**DIRISA MATLAB Challenge 2026** | **Team OptiMinds — Sol Plaatje University**
 
 ## 1. AI Tools Used
 
-The team used the following AI-assisted tools during the development of the solution:
+| Tool | Purpose |
+|---|---|
+| **ChatGPT (OpenAI)** & **Claude (Anthropic)** | Breaking down the challenge brief, planning the modelling workflow, explaining MATLAB functions (`readtable`, `groupsummary`, `cvpartition`, `fitglm`, `perfcurve`) and logistic calibration, and reviewing documentation clarity. |
+| **MATLAB Copilot** | Inline MATLAB Online syntax suggestions, plotting assistance, and debugging runtime or solver warnings. |
+| **Gemini / Antigravity (Google)** | Final pre-submission audit against the challenge brief and project report, adding self-explanatory documentation comments and portable data-path handling to `Challenge.m`, generating the submission summary figure, aligning the 1-page `README.md`, and building the interactive loan portfolio dashboard. |
 
-- **ChatGPT (OpenAI):** Used to understand challenge requirements, plan the modelling approach, explain MATLAB concepts, troubleshoot errors and review project documentation.
-- **Claude (Anthropic):** Used as an additional learning and problem-solving assistant to explore approaches, clarify technical concepts and support development.
-- **MATLAB Copilot:** Used for coding suggestions, programming assistance and troubleshooting when development challenges arose.
+## 2. Academic & Independent Learning Resources
 
-## 2. Academic Learning and Additional Resources
+- **Introduction to Computational Mathematics (Sol Plaatje University):** Applied MATLAB programming and mathematical analysis skills from coursework for data inspection, transformations, and profit equations.
+- **MATLAB Works YouTube Tutorials:** Strengthened practical understanding of MATLAB tables, cross-validation, and visualization workflows.
 
-In addition to AI-assisted tools, the team applied knowledge and practical skills acquired through academic coursework and independent learning.
+## 3. How AI Outputs Were Checked, Corrected, and Adapted
 
-- **Introduction to Computational Mathematics:** Applied MATLAB programming skills and computational concepts learned through this university module to support data exploration, mathematical analysis, calculations and problem-solving.
-- **MATLAB Works YouTube Tutorials:** Used online tutorials to strengthen our understanding of MATLAB, explore practical implementations and learn how to apply relevant functions and techniques to the challenge.
+All AI suggestions were treated as starting points and independently verified against our data and challenge rules in MATLAB Online and Python:
 
-These learning resources helped the team connect theoretical knowledge with practical problem-solving throughout the project.
+1. **Corrected an early tenure misreading:** After inspecting the actual `groupsummary` tenure-band default table (`< 6` months: `27.3%` vs `>= 6` months: `~17%`), we rejected a linear tenure interpretation and engineered the step indicator `is_new`.
+2. **Evaluated and dropped `log1p` features:** Although `log1p` reduced skewness (`2.79 -> 0.27` for balance; `1.89 -> 0.00` for ARPU), 5-fold cross-validation showed slightly lower AUC (`0.7509` with logs vs `0.7512` without), so we removed them.
+3. **Diagnosed and fixed solver warnings:** We traced `fitglm` iteration-limit warnings to near-collinearity (`r = 0.9988`) between `num_late_payments_12m` and `late_capped`, and retained only `late_capped` (`CV AUC = 0.7517`, zero warnings).
+4. **Verified calibration and budget math:** Out-of-fold probabilities were checked across 10 risk deciles (max gap `1.6 pp`), and `submission.csv` was audited against all constraints (`2,000` rows, `R999,886 <= R1,000,000`, `L_i in [100, L_max]`, `n_i in {0, 6, 12}`) plus independently cross-checked via IRLS in Python (max `p_i` difference `4.22e-15`).
+5. **Fixed script portability:** Added automatic fallback in `Challenge.m` to read `train.csv` and `test.csv` from either `./data/` or the root folder, and added case-insensitive `contract_type` normalization.
 
-## 3. How AI Tools Were Used
+## 4. Team Responsibility
 
-AI tools supported different stages of the project, including:
-
-- Breaking down the challenge brief into manageable development tasks.
-- Explaining MATLAB functions and concepts, including `readtable`, `groupsummary`, `cvpartition`, `perfcurve`, logistic regression and model calibration.
-- Providing coding suggestions, examples and code structures for exploratory data analysis, feature engineering, cross-validation and model comparison.
-- Supporting the development and debugging of expected-profit calculations, lending allocation and submission validation.
-- Assisting with MATLAB Online and Git/GitHub setup and troubleshooting.
-- Reviewing and improving the README and project documentation.
-
-## 4. Verification and Independent Evaluation
-
-AI-generated suggestions and coding assistance were evaluated rather than accepted without verification. The team ran the code in MATLAB Online, examined the outputs and used the results to guide modelling decisions.
-
-Our verification process included:
-
-- Comparing the engineered nine-feature model against the original seven-feature baseline using five-fold cross-validation.
-- Examining tenure-related default patterns that motivated the `is_new` feature.
-- Testing logarithmic transformations and excluding them when they did not improve cross-validation performance.
-- Examining the correlation between the raw late-payment count and `late_capped`, retaining the latter because the two features were highly correlated (0.9988).
-- Comparing model performance across validation folds and evaluating predicted versus observed default rates through calibration groups.
-- Checking the final submission against the challenge constraints, including the 2,000 customer records and the R1,000,000 lending budget.
-
-The team also reviewed MATLAB outputs and assessed whether the final modelling and lending decisions were consistent with the challenge objectives.
-
-## 5. Team Contribution and Responsibility
-
-Team OptiMinds remained responsible for the development, execution, evaluation and final decisions throughout the project.
-
-The team combined academic knowledge from Introduction to Computational Mathematics, practical learning from MATLAB Works tutorials, independent experimentation and AI-assisted support to develop the solution.
-
-AI tools served as supplementary learning, coding-assistance and troubleshooting resources. The team was responsible for running the code, interpreting results, evaluating suggested approaches and determining which methods to retain.
-
-**The team takes responsibility for the submitted code, model evaluation, lending decisions and final deliverables.**
+Team OptiMinds executed the code, interpreted every validation and calibration output, made all final modelling and lending decisions, and takes full responsibility for all submitted deliverables.
